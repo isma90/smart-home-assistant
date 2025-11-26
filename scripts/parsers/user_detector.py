@@ -1,5 +1,5 @@
 import re
-from typing import Optional
+from typing import ClassVar, Optional
 from langchain_core.output_parsers import BaseOutputParser
 
 
@@ -10,7 +10,7 @@ class UserIdentificationParser(BaseOutputParser[Optional[str]]):
     """
 
     # Patrones regex para detectar identificación de usuario
-    PATTERNS = [
+    PATTERNS: ClassVar[list[str]] = [
         r"(?:soy|me llamo|llámame|mi nombre es)\s+([A-ZÁÉÍÓÚa-záéíóú]+(?:\s+[A-ZÁÉÍÓÚa-záéíóú]+)*)",
         r"(?:i'm|my name is|call me)\s+([A-Za-z]+(?:\s+[A-Za-z]+)*)",
     ]

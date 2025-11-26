@@ -84,6 +84,11 @@ def handle_command(
 
 def main() -> None:
     """Función principal que ejecuta el loop interactivo."""
+    # Configurar la codificación UTF-8 para la consola de Windows
+    if sys.platform == "win32":
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8')
+
     try:
         # 1. Cargar configuración
         settings = get_settings()

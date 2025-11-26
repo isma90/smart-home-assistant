@@ -1,5 +1,7 @@
 from typing import Optional
 
+from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
+
 from scripts.models.enums import MessageRole
 from scripts.models.schemas import Session
 from scripts.storage.session_store import SessionStore
@@ -70,12 +72,21 @@ class SessionManager:
         Obtiene el historial de mensajes en formato compatible con LangChain.
 
         Returns:
-            Lista de mensajes del historial actual
+            Lista de mensajes de LangChain (HumanMessage, AIMessage, SystemMessage)
         """
         if not self.current_session:
             return []
 
-        return self.current_session.messages
+        langchain_messages = []
+        for msg in self.current_session.messages:
+            if msg.role == MessageRole.USER:
+                langchain_messages.append(HumanMessage(content=msg.content))
+            elif msg.role == MessageRole.ASSISTANT:
+                langchain_messages.append(AIMessage(content=msg.content))
+            elif msg.role == MessageRole.SYSTEM:
+                langchain_messages.append(SystemMessage(content=msg.content))
+
+        return langchain_messages
 
     def clear_current_session(self) -> None:
         """Limpia la sesión actual en memoria (pero no en Redis)."""
